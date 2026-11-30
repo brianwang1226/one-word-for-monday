@@ -26,6 +26,17 @@ if (chars.length < 1 || chars.length > 20 || blank) {
   process.exit(1);
 }
 
+// The brief wants exactly one word, not a phrase. The character gate
+// alone would let "Kick off" through, so enforce it here: no whitespace
+// inside the entry.
+if (/\s/.test(WORD)) {
+  console.error(
+    `entry rejected by local gate: entry contains whitespace ` +
+      `(must be exactly 1 word).`,
+  );
+  process.exit(1);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "entry.txt");
